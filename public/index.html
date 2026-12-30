@@ -67,7 +67,7 @@
           <div class="field">
             <label for="host">host</label>
             <input id="host" data-field placeholder="203.0.113.10" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="url" aria-describedby="host-help host-error">
-            <p class="help" id="host-help" data-i18n-html="hostHelpHtml">IPv4、ホスト名、IPv6（<code>[2001:db8::1]</code>）。<code>host:port</code> を貼り付けると port も埋まります。</p>
+            <p class="help" id="host-help" data-i18n-html="hostHelpHtml">IPv4、ホスト名、IPv6（<code>[2001:db8::1]</code>）。port が空欄なら <code>host:port</code> の port を URI に使います。</p>
             <p class="error" id="host-error" aria-live="polite"></p>
           </div>
           <div class="field">
@@ -104,7 +104,7 @@
               <button type="button" class="chip" data-latency="4000">4000</button>
             </div>
           </div>
-          <p class="help" id="latency-help" data-i18n-html="latencyHelpHtml">ミリ秒で入力します。OBS と FFmpeg の URI ではマイクロ秒に変換します（2000 ms → <code>latency=2000000</code>）。</p>
+          <p class="help" id="latency-help" data-i18n-html="latencyHelpHtml">ミリ秒で入力します。OBS、FFmpeg、MediaMTX の URI ではマイクロ秒に変換します（2000 ms → <code>latency=2000000</code>）。</p>
           <p class="error" id="latency-error" aria-live="polite"></p>
         </div>
       </fieldset>
@@ -200,7 +200,7 @@
       </fieldset>
 
       <div class="form-actions">
-        <button type="reset" class="btn-sub" id="reset" data-i18n="resetForm">入力をクリア</button>
+        <button type="reset" class="btn-sub" id="reset" data-i18n="resetForm">入力を初期値に戻す</button>
       </div>
     </form>
 
@@ -262,20 +262,20 @@
       </div>
 
       <div class="panel" role="tabpanel" id="panel-mediamtx" aria-labelledby="tab-mediamtx" tabindex="0" hidden>
-        <p class="help" data-i18n="mediamtxHint">MediaMTX を SRT サーバーとして使う構成です。host と port には MediaMTX のアドレスを入力します（既定ポートは 8890）。</p>
+        <p class="help" data-i18n="mediamtxHint">MediaMTX を SRT サーバーとして使う構成です。host と port にサーバーのアドレスを入力します（既定ポートは 8890）。URI は常に mode=caller になり、streamid の代わりに下のパス名を使います。</p>
         <div class="field">
           <label for="mediamtx-path" data-i18n="mediamtxPathLabel">パス名</label>
           <input id="mediamtx-path" data-field value="mystream" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="mediamtx-path-help mediamtx-path-error">
           <p class="help" id="mediamtx-path-help" data-i18n="mediamtxPathHelp">英数字と _ - . / が使えます。先頭の / は付けません。</p>
           <p class="error" id="mediamtx-path-error" aria-live="polite"></p>
         </div>
-        <p class="empty" id="mediamtx-empty" aria-live="polite" data-i18n="mediamtxHostRequired" hidden>MediaMTX の host と port を入力すると URI が表示されます。</p>
+        <p class="empty" id="mediamtx-empty" aria-live="polite" data-i18n="mediamtxHostRequired" hidden>MediaMTX の host と port を入力すると送出・受信 URI が表示されます（port のみで mediamtx.yml は表示されます）。</p>
         <div class="out">
           <div class="out-head">
             <span class="out-title">mediamtx.yml</span>
             <button type="button" class="btn-copy" data-copy="mediamtxYml" aria-label="mediamtx.yml をコピー" data-copy-name="mediamtx.yml"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="copy">コピー</span></button>
           </div>
-          <p class="help" data-i18n="mediamtxYmlHint">SRT サーバーを有効にし、パスごとにパスフレーズを設定します。</p>
+          <p class="help" data-i18n="mediamtxYmlHint">SRT サーバーを有効にする設定です。passphrase 入力時は publish と read の両方に同じ値を設定します。</p>
           <pre class="uri" id="uri-mediamtx-yml" tabindex="0"></pre>
         </div>
         <div class="out">
@@ -283,7 +283,7 @@
             <span class="out-title" data-i18n="mediamtxPublishLabel">送出 URI（publish）</span>
             <button type="button" class="btn-copy" data-copy="mediamtxPublish" aria-label="publish URI をコピー" data-copy-name="publish URI"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="copy">コピー</span></button>
           </div>
-          <p class="help" data-i18n-html="mediamtxPublishHintHtml">OBS / FFmpeg 用（latency はマイクロ秒）。FFmpeg では <code>&amp;pkt_size=1316</code> を追加します。</p>
+          <p class="help" data-i18n-html="mediamtxPublishHintHtml">OBS / FFmpeg 用（latency はマイクロ秒）。FFmpeg で使う場合は末尾に <code>&amp;pkt_size=1316</code> を追加してください。</p>
           <pre class="uri" id="uri-mediamtx-publish" tabindex="0"></pre>
         </div>
         <div class="out">
